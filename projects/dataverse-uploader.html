@@ -1,0 +1,26 @@
+---
+title: Dataverse Uploader
+summary: A desktop application for analysing and reliably transferring large batches of research files to Dataverse datasets.
+logo: /assets/projects/dataverse-uploader/logo.png
+logoAlt: Dataverse Uploader application icon
+logoPlaceholder: false
+banner: /assets/projects/dataverse-uploader/banner.png
+order: 5
+status: stable version
+projectType: tool
+slug: dataverse-uploader
+repository: https://github.com/blebrun001/Dataverse-Uploader
+repositoryPrivate: false
+licenseName: GNU General Public License v3.0
+tags: projects
+layout: layouts/project.html
+permalink: projects/dataverse-uploader/index.html
+technical: >-
+  <ul class="technology-list"><li>Tauri</li><li>React</li><li>Rust</li><li>SQLite</li><li>Operating-system keychain</li><li>Typed IPC events</li></ul>
+---
+<section class="project-section bento-section bento-context" aria-labelledby="context-heading"><div class="section-label"><span>01</span><h2 id="context-heading">Scientific context</h2></div><div class="section-body"><p>Scientific datasets can contain many large files that might be deposited in online repository. This is the case for the 3D models of the macrovertebrate osteological reference collection of IPHES-CERCA, that are deposited in the CORA-RDR Dataverse.  </p></div></section>
+<section class="project-section bento-section bento-problem" aria-labelledby="problem-heading"><div class="section-label"><span>02</span><h2 id="problem-heading">Problem</h2></div><div class="section-body"><p>Large transfers are vulnerable to interruptions, duplicate uploads, ambiguous conflicts, and transient network errors. Manual checking becomes difficult as a dataset grows.</p></div></section>
+<section class="project-section bento-section bento-solution" aria-labelledby="solution-heading"><div class="section-label"><span>03</span><h2 id="solution-heading">Solution</h2></div><div class="section-body"><p>Dataverse Uploader is a software solution that scans selected files, compares them with the target dataset, presents transfer decisions, and records a final report. Transfers can be paused, resumed, cancelled, and retried.</p></div></section>
+<section class="project-section bento-section bento-process" aria-labelledby="works-heading"><div class="section-label"><span>04</span><h2 id="works-heading">How it works</h2></div><div class="section-body"><ol class="process-steps"><li>Configure the Dataverse server, dataset identifier, and API token.</li><li>Add the files or folders to transfer.</li><li>Run the scan and pre-transfer analysis.</li><li>Compare paths and sizes, using targeted checksums where needed.</li><li>Upload the files.</li></ol></div></section>
+<section class="project-section bento-section bento-state" aria-labelledby="state-heading"><div class="section-label"><span>05</span><h2 id="state-heading">Current state</h2></div><div class="section-body"><p>Unsigned installers are produced for macOS and Windows for internal and testing use.</p></div></section>
+<section class="project-section bento-section bento-next" aria-labelledby="next-heading"><div class="section-label"><span>06</span><h2 id="next-heading">Next steps</h2></div><div class="section-body"><p>Complete Apple Developer signing and notarisation before preparing a public macOS distribution.</p></div></section>

@@ -1,0 +1,23 @@
+---
+title: palynoIPHES
+summary: A web application for consulting, comparing, and structuring the IPHES-CERCA palynological reference data.
+logo: /assets/projects/palyno-iphes/logo.png
+logoAlt: palynoIPHES logo
+order: 10
+status: alpha version
+projectType: collection
+slug: palyno-iphes
+repository: https://github.com/blebrun001/palynoIPHES
+repositoryPrivate: true
+tags: projects
+layout: layouts/project.html
+permalink: projects/palyno-iphes/index.html
+technical: >-
+  <ul class="technology-list"><li>PostgreSQL</li><li>Python</li><li>WSGI</li><li>API</li><li>MinIO-compatible object storage</li><li>Docker Compose</li></ul>
+---
+<section class="project-section" aria-labelledby="context-heading"><div class="section-label"><span>01</span><h2 id="context-heading">Scientific context</h2></div><div class="section-body"><p>Palynological reference data and microscope images support the identification and comparison of pollen and spores in scientific samples.</p></div></section>
+<section class="project-section" aria-labelledby="problem-heading"><div class="section-label"><span>02</span><h2 id="problem-heading">Problem</h2></div><div class="section-body"><p>Reference information, taxonomic names, descriptive characteristics, and associated images need a consistent structure that can be searched without maintaining competing sources of truth.</p></div></section>
+<section class="project-section" aria-labelledby="solution-heading"><div class="section-label"><span>03</span><h2 id="solution-heading">Solution</h2></div><div class="section-body"><p>palynoIPHES centralises the collection in PostgreSQL and provides web pages for discovery, taxon detail, and comparison, alongside controlled data-management workflows.</p></div></section>
+<section class="project-section" aria-labelledby="works-heading"><div class="section-label"><span>04</span><h2 id="works-heading">How it works</h2></div><div class="section-body"><p>The browser interface requests structured records through a Python API. Search utilities normalise queries, taxon pages assemble reference information, and signed object-storage links provide access to associated images.</p></div></section>
+<section class="project-section" aria-labelledby="state-heading"><div class="section-label"><span>05</span><h2 id="state-heading">Current state</h2></div><div class="section-body"><p>The project uses a stabilised PostgreSQL schema snapshot, documented local startup and recovery commands, automated tests, backup and restore scripts, and separate local and hardened runtime modes.</p></div></section>
+<section class="project-section" aria-labelledby="next-heading"><div class="section-label"><span>06</span><h2 id="next-heading">Next steps</h2></div><div class="section-body"><p>The repository documents ongoing work around scientific validation, Dataverse integration, taxon editing, layout refinement, and image previews.</p></div></section>

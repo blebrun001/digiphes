@@ -1,0 +1,20 @@
+{
+  "name": "iphes-technical-projects-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static catalogue of projects developed by the Coordinator of IPHES-CERCA Collections Digitisation.",
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\"",
+    "predev": "npm run clean",
+    "dev": "PATH_PREFIX=/ eleventy --serve",
+    "prebuild": "npm run clean",
+    "build": "PATH_PREFIX=/website/ eleventy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

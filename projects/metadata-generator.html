@@ -1,0 +1,25 @@
+---
+title: MetadataGenerator
+summary: An on-device macOS application for generating, reviewing, and embedding English keywords in scientific images.
+logo: /assets/projects/metadata-generator/logo.png
+logoAlt: MetadataGenerator application icon
+logoPlaceholder: false
+order: 9
+status: alpha version
+projectType: tool
+slug: metadata-generator
+repository: https://github.com/blebrun001/MetadataGenerator
+repositoryPrivate: true
+licenseName: GNU General Public License v3.0
+tags: projects
+layout: layouts/project.html
+permalink: projects/metadata-generator/index.html
+technical: >-
+  <ul class="technology-list"><li>macOS</li><li>Swift</li><li>Apple Silicon</li><li>Apple on-device visual analysis</li><li>Apple optical character recognition</li></ul>
+---
+<section class="project-section" aria-labelledby="context-heading"><div class="section-label"><span>01</span><h2 id="context-heading">Scientific context</h2></div><div class="section-body"><p>Descriptive keywords make collection images easier to retrieve, organise, and reuse, especially when large photographic sets are deposited or archived.</p></div></section>
+<section class="project-section" aria-labelledby="problem-heading"><div class="section-label"><span>02</span><h2 id="problem-heading">Problem</h2></div><div class="section-body"><p>Writing consistent English keywords for many images is time-consuming, while remote analysis services may be unsuitable for private or unpublished material.</p></div></section>
+<section class="project-section" aria-labelledby="solution-heading"><div class="section-label"><span>03</span><h2 id="solution-heading">Solution</h2></div><div class="section-body"><p>MetadataGenerator proposes keywords locally, lets a user review them, and embeds the approved metadata directly into supported image files.</p></div></section>
+<section class="project-section" aria-labelledby="works-heading"><div class="section-label"><span>04</span><h2 id="works-heading">How it works</h2></div><div class="section-body"><p>Apple’s on-device visual and text-recognition frameworks analyse JPEG, PNG, and TIFF images. No image or generated metadata is sent to a remote service.</p></div></section>
+<section class="project-section" aria-labelledby="state-heading"><div class="section-label"><span>05</span><h2 id="state-heading">Current state</h2></div><div class="section-body"><p>The native arm64 application targets macOS 26 or later. The repository can build an unsigned, unnotarised alpha disk image with tests, artifact verification, and a SHA-256 checksum. First launch may require explicit approval in macOS Privacy &amp; Security settings.</p></div></section>
+<section class="project-section" aria-labelledby="next-heading"><div class="section-label"><span>06</span><h2 id="next-heading">Next steps</h2></div><div class="section-body"><p>No separate roadmap is documented. Signing and notarisation would be required before distribution without the current first-launch approval step.</p></div></section>

@@ -1,21 +1,37 @@
-# IPHES-CERCA Website
+# website
 
-Minimal one-page static website for the IPHES-CERCA project.
+Public English-language catalogue of the technical projects developed by the Coordinator of IPHES-CERCA Collections Digitisation.
 
-## Current Scope
-- Minimal header with white logo
-- Black-and-white framed layout ("cartouche" style)
-- Main sections: hero, key figures, visual roadmap
-- Responsive layout for small and large screens
+## Local development
 
-## Tech
-- `index.html`
-- `assets/css/styles.css`
-- `assets/js/i18n.js`
+Requires Node.js 22 or later.
 
-## Run Locally
-```bash
-python3 -m http.server 8080
+```sh
+npm ci
+npm run dev
 ```
 
-Open `http://localhost:8080`.
+`npm run build` generates the production site in `_site/` with the `/website/` GitHub Pages project path applied to every internal URL.
+
+## Project front matter
+
+Each file in `projects/` uses the same small schema:
+
+- `title`, `summary`, `order`, and `slug` describe and sort the project;
+- `projectType` classifies it as `collection`, `tool`, or `side project`, while `status` records its version stage as `alpha version`, `beta version`, or `stable version`;
+- `logo`, `logoAlt`, and `logoPlaceholder` control the card and detail-page image;
+- `repository` and `repositoryPrivate` describe the GitHub destination;
+- the optional `licenseName` field adds a licence card only when the repository contains a verified licence file;
+- `tags: projects` adds the page to the generated home-page collection;
+- `layout` and `permalink` select the shared presentation and clean URL;
+- `technical` contains the project-specific architecture paragraph shown after the accessible project sections.
+- `banner` may point to a project header image; when it is absent, the shared approved placeholder treatment is used.
+
+Substantive accessible copy remains semantic HTML in each project file. Generated `_site/` files must not be edited.
+Licence metadata is maintained manually from repository evidence. Omit `licenseName` when no licence file is documented; never add an empty card or infer a licence.
+
+## Implementation decisions
+
+- Node.js 22 and Eleventy 3.1.6 are pinned for the initial implementation.
+- Project pages use clean directory URLs.
+- Roboto is loaded from Google Fonts, as specified in the project brief, with Arial and Helvetica fallbacks.

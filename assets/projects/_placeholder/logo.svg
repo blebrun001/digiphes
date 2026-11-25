@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Project logo placeholder</title>
+  <desc id="desc">A geometric letter P indicating that the project logo is not available.</desc>
+  <rect width="320" height="320" fill="#fff"/>
+  <rect x="24" y="24" width="272" height="272" fill="none" stroke="#101010" stroke-width="4"/>
+  <path d="M95 246V74h68c48 0 77 25 77 67 0 45-31 70-80 70h-13v35H95Zm52-82h15c18 0 28-8 28-23 0-14-10-21-28-21h-15v44Z" fill="#101010"/>
+  <rect x="240" y="240" width="56" height="56" fill="#101010"/>
+</svg>

@@ -1,252 +1,33 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hub IPHES-CERCA | IPHES-CERCA Collections Digitization</title>
-    <meta
-      name="description"
-      content="Institutional hub for the IPHES-CERCA collections digitization project."
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-    <script defer src="assets/js/i18n.js"></script>
-  </head>
-  <body>
-    <div class="page-shell">
-      <header class="site-header">
-        <div class="header-brand">
-          <img src="images/logos/black.png" alt="IPHES-CERCA" class="header-logo" />
-          <p class="header-brand-title" data-i18n="header.title">IPHES-CERCA Collections Digitization</p>
+---
+layout: layouts/base.html
+title: website
+description: An accessible overview of technical projects developed by the Coordinator of IPHES-CERCA Collections Digitisation.
+permalink: index.html
+---
+<header class="home-hero shell">
+  <p class="eyebrow">IPHES-CERCA Collections Digitisation</p>
+  <h1>Here you will find an overview of the ongoing projects developed for the digitization of the IPHES-CERCA collections.</h1>
+</header>
+
+<section class="portfolio shell" aria-label="Projects">
+  <div class="project-grid">
+    {% for project in collections.projects | sortByOrder %}
+      <article class="project-card">
+        <div class="project-badges">
+          <p class="project-badge project-type" aria-label="Project type: {{ project.data.projectType }}">{{ project.data.projectType }}</p>
+          <p class="project-badge project-status" aria-label="Project version: {{ project.data.status }}">{{ project.data.status }}</p>
         </div>
-        <div class="lang-switcher">
-            <i class="fa-solid fa-globe lang-icon" aria-hidden="true"></i>
-            <label class="visually-hidden" for="lang-select">Language</label>
-            <select
-              id="lang-select"
-              class="lang-select"
-              data-lang-select
-              aria-label="Change language"
-              data-i18n-attr="aria-label:lang.toggleAria"
-            >
-              <option value="es">Español</option>
-              <option value="ca">Català</option>
-              <option value="en">English</option>
-            </select>
+        <div class="card-heading">
+          <div class="card-logo{% if project.data.logoPlaceholder %} is-placeholder{% endif %}">
+            <img src="{{ project.data.logo | siteUrl }}" alt="{{ project.data.logoAlt }}" width="72" height="72" loading="lazy">
           </div>
-      </header>
-
-      <main id="main-content" class="landing">
-        <section class="hero">
-          <div class="hero-copy">
-            <h2 class="baseline" data-i18n="header.baseline">
-              Una one-page de proyecto para dirigir la transformación digital de las colecciones, compartir avances y hacer visibles los resultados.
-            </h2>
-          </div>
-        </section>
-
-        <section id="metrics" class="panel metrics-panel">
-          <h2 data-i18n="metrics.title">Key Numbers</h2>
-          <div class="metrics-grid">
-            <article class="metric-card">
-              <p class="metric-value" data-i18n="metrics.card1.value">3</p>
-              <p class="metric-label" data-i18n="metrics.card1.label">Years: project timeframe</p>
-            </article>
-            <article class="metric-card">
-              <p class="metric-value" data-i18n="metrics.card2.value">15</p>
-              <p class="metric-label" data-i18n="metrics.card2.label">Collections: archaeological, reference, and experimental</p>
-            </article>
-            <article class="metric-card">
-              <p class="metric-value" data-i18n="metrics.card4.value">1</p>
-              <p class="metric-label" data-i18n="metrics.card4.label">Unified access hub</p>
-            </article>
-          </div>
-        </section>
-
-        <section id="roadmap-visual" class="panel roadmap-visual">
-          <h2 data-i18n="roadmapVisual.title">Visual Roadmap</h2>
-          <p class="section-intro" data-i18n="roadmapVisual.body">
-            Phase-based roadmap to quickly understand core project milestones.
-          </p>
-          <div class="timeline">
-            <article class="milestone">
-              <p class="milestone-phase" data-i18n="roadmapVisual.phase1.title">Structuring Phase</p>
-              <p class="milestone-text" data-i18n="roadmapVisual.phase1.body">This first phase establishes the conceptual and technical foundations of the project. Standards, data models, and shared protocols are defined, and the core infrastructure is prepared to ensure coherent and scalable digitization.</p>
-            </article>
-            <article class="milestone">
-              <p class="milestone-phase" data-i18n="roadmapVisual.phase2.title">Deployment Phase</p>
-              <p class="milestone-text" data-i18n="roadmapVisual.phase2.body">The second phase focuses on implementing the framework across selected collections. Workflows are applied in practice, teams are supported through training, and interoperability and FAIR alignment are validated.</p>
-            </article>
-            <article class="milestone">
-              <p class="milestone-phase" data-i18n="roadmapVisual.phase3.title">Consolidation Phase</p>
-              <p class="milestone-text" data-i18n="roadmapVisual.phase3.body">The final phase stabilizes and evaluates the system at laboratory scale. Adjustments are made where necessary, and a long-term roadmap ensures sustainability beyond the project timeframe.</p>
-            </article>
-          </div>
-        </section>
-
-        <section id="what-is-digitalization" class="panel digitalization-panel">
-          <h2 data-i18n="digitalization.title">What is digitalization?</h2>
-          <p class="section-intro" data-i18n="digitalization.body">
-            Digitalization is the process of transforming collection workflows, metadata, and records into structured digital resources to
-            improve access, interoperability, preservation, and scientific reuse.
-          </p>
-          <div class="hood-actions">
-            <a class="cta cta-ghost" href="what-is-digitalization.html" data-i18n="hood.cta">Learn more</a>
-          </div>
-        </section>
-
-        <section id="under-the-hood" class="panel hood-panel">
-          <h2 data-i18n="hood.title">Under the Hood</h2>
-          <p class="section-intro" data-i18n="hood.body">
-            Collections digitization relies on advanced data management solutions and infrastructure technologies. To learn more, click the button below.
-          </p>
-          <div class="hood-actions">
-            <a class="cta cta-ghost" href="under-the-hood.html" data-i18n="hood.cta">Learn more</a>
-          </div>
-        </section>
-
-        <section id="collections-entry" class="panel collections-entry-panel">
-          <h2 data-i18n="collectionsEntry.title">Explore the collections</h2>
-          <div class="collections-entry-actions">
-            <a class="cta cta-ghost" href="explore.html" data-i18n="collectionsEntry.cta">Search</a>
-            <a class="cta cta-ghost" href="visualize.html" data-i18n="collectionsEntry.visualizeCta">Visualize</a>
-          </div>
-        </section>
-
-        <section id="collections-overview" class="panel collections-panel">
-          <h2 data-i18n="collections.title">Collections Overview</h2>
-          <div class="collections-grid">
-            <article class="collection-card collection-anthracology">
-              <h3>Anthracology</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Temporary placeholder description for this collection.
-              </p>
-              <button type="button" class="collection-access" data-collection="Anthracology" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-carpology">
-              <h3>Carpology</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Carpology" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-palynology">
-              <h3>Palynology</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Palynology" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-traceology">
-              <h3>Traceology</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Traceology" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-lithotheque">
-              <h3>Lithotheque (LithIPHES)</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Lithotheque (LithIPHES)" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-microscopy">
-              <h3>Microscopy</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Microscopy" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-photography">
-              <h3>Photography</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Photography" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-slides">
-              <h3>Slides</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Slides" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-cor-iphes">
-              <h3>Zooarchaeology (COR-IPHES)</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <a
-                class="collection-access"
-                href="cor-iphes.html"
-                data-i18n="collections.access"
-                >Access</a
-              >
-            </article>
-            <article class="collection-card collection-tapho-iphes">
-              <h3>Zooarchaeology (TaphoIPHES)</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Zooarchaeology (TaphoIPHES)" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-micropalaeontology">
-              <h3>Micropalaeontology</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Micropalaeontology" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-palaeoanthropology">
-              <h3>Palaeoanthropology</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Palaeoanthropology" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-technotheque">
-              <h3>Technotheque</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Technotheque" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-microwear">
-              <h3>Microwear</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Microwear" data-i18n="collections.access">Access</button>
-            </article>
-            <article class="collection-card collection-archaeopalaeontology">
-              <h3>Archaeopalaeontology</h3>
-              <p class="text-body" data-i18n="collections.desc">
-                Descripción temporal de referencia para esta colección.
-              </p>
-              <button type="button" class="collection-access" data-collection="Archaeopalaeontology" data-i18n="collections.access">Access</button>
-            </article>
-          </div>
-        </section>
-
-      </main>
-
-      <footer class="site-footer">
-        <div class="footer-logos" aria-label="Partners" data-i18n-attr="aria-label:footer.partnersAria">
-          <img src="images/logos/LogoIphes.png" alt="Logo IPHES-CERCA" class="footer-logo" />
-          <img src="images/logos/LogoCerca.png" alt="Logo CERCA" class="footer-logo" />
-          <img src="images/logos/Logo-Ministerio-FECYT-Blanco.svg" alt="Logo Ministerio" class="footer-logo" />
-          <img src="images/logos/LogoMdM.png" alt="Logo MdM" class="footer-logo" />
+          <h2>{{ project.data.title }}</h2>
         </div>
-        <p data-i18n="footer.address">2026 - IPHES-CERCA Zona Educacional, 4, Campus Sescelades URV (Edifici W3), 43007 Tarragona (Spain) · info@iphes.cat | (+34) 977 943 003</p>
-        <p data-i18n="footer.privacy">This website does not collect your data and no cookies are used.</p>
-      </footer>
-    </div>
-  </body>
-</html>
+        <p>{{ project.data.summary }}</p>
+        <a class="card-link" href="{{ project.url | siteUrl }}" aria-label="Explore {{ project.data.title }}">
+          <span>View project</span><span aria-hidden="true">→</span>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+title: archiphes
+summary: A public web catalogue for exploring the IPHES-CERCA photographic archive and its collection records.
+logo: /assets/projects/archiphes/logo-symbol.png
+logoAlt: archiphes logo
+banner: /assets/projects/archiphes/banner.jpg
+order: 1
+status: alpha version
+projectType: collection
+slug: archiphes
+repository: https://github.com/blebrun001/archiphes
+repositoryPrivate: true
+tags: projects
+layout: layouts/project.html
+permalink: projects/archiphes/index.html
+technical: >-
+  <ul class="technology-list"><li>Next.js</li><li>React</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>S3-compatible object storage</li><li>SMTP</li><li>Vitest</li><li>Playwright</li></ul>
+---
+<section class="project-section" aria-labelledby="context-heading">
+  <div class="section-label"><span>01</span><h2 id="context-heading">Scientific context</h2></div>
+  <div class="section-body"><p>IPHES-CERCA holds a photographic archive of great scientific and cultural value that consists of thousands of slides and photographs (physical medias).</p></div>
+</section>
+<section class="project-section" aria-labelledby="problem-heading">
+  <div class="section-label"><span>02</span><h2 id="problem-heading">Problem</h2></div>
+  <div class="section-body"><p>Theses material are physically stored in dozens of binders, making the consultation process a little bit tedious.</p></div>
+</section>
+<section class="project-section" aria-labelledby="solution-heading">
+  <div class="section-label"><span>03</span><h2 id="solution-heading">Solution</h2></div>
+  <div class="section-body"><p>Archiphes provides a maintained public application with a collection catalogue that allows users to search and explore the photographic archive by using various filters and search criteria taking advantages of descriptions metadata associated with each record.</p></div>
+</section>
+<section class="project-section" aria-labelledby="works-heading">
+  <div class="section-label"><span>04</span><h2 id="works-heading">How it works</h2></div>
+  <div class="section-body"><p>Structured records are stored in a relational database and linked to image objects held separately. The site serves catalogue filters and record pages, while controlled server routes deliver assets and process form submissions. The descriptions metadata are generated using a dedicated tool called MetadataGenerator (see project on this website).</p></div>
+</section>
+<section class="project-section" aria-labelledby="state-heading">
+  <div class="section-label"><span>05</span><h2 id="state-heading">Current state</h2></div>
+  <div class="section-body"><p>The current state of the project is an alpha version, with ongoing development and testing. Some access policies decisions are still pending. Scanning of the physical media is underway, using a dedicated OpticFilm 8300i Ai scanner.</p></div>
+</section>
+<section class="project-section" aria-labelledby="next-heading">
+  <div class="section-label"><span>06</span><h2 id="next-heading">Next steps</h2></div>
+  <div class="section-body"><p>Next steps include continuing the development and testing of the application to produce a production ready version, continuing the scanning of physical media, and finalizing access policies.</p></div>
+</section>
