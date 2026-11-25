@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-`npm run build` generates the production site in `_site/` with the `/website/` GitHub Pages project path applied to every internal URL.
+`npm run build` generates the production site in `_site/` with the `/digiphes/` GitHub Pages project path applied to every internal URL.
 
 ## Project front matter
 

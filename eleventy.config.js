@@ -1,5 +1,5 @@
 export default function (eleventyConfig) {
-  const pathPrefix = process.env.PATH_PREFIX || "/website/";
+  const pathPrefix = process.env.PATH_PREFIX || "/digiphes/";
 
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.ignores.add("AGENTS.md");
