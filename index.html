@@ -4,29 +4,50 @@ title: website
 description: An accessible overview of technical projects developed by the Coordinator of IPHES-CERCA Collections Digitisation.
 permalink: index.html
 ---
-<header class="home-hero shell">
-  <p class="eyebrow">IPHES-CERCA Collections Digitisation</p>
-  <h1>Here you will find an overview of the ongoing projects developed for the digitization of the IPHES-CERCA collections.</h1>
+<header class="home-hero shell" id="about">
+  <div class="home-hero-copy">
+    <h1>Welcome to the DIGIPHES hub</h1>
+    <p>Here you will find an overview of the ongoing projects developed for the digitization of the IPHES-CERCA collections.</p>
+  </div>
 </header>
 
-<section class="portfolio shell" aria-label="Projects">
+<section class="portfolio shell" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Ongoing projects</h2>
   <div class="project-grid">
     {% for project in collections.projects | sortByOrder %}
-      <article class="project-card">
-        <div class="project-badges">
-          <p class="project-badge project-type" aria-label="Project type: {{ project.data.projectType }}">{{ project.data.projectType }}</p>
-          <p class="project-badge project-status" aria-label="Project version: {{ project.data.status }}">{{ project.data.status }}</p>
-        </div>
-        <div class="card-heading">
-          <div class="card-logo{% if project.data.logoPlaceholder %} is-placeholder{% endif %}">
-            <img src="{{ project.data.logo | siteUrl }}" alt="{{ project.data.logoAlt }}" width="72" height="72" loading="lazy">
+      <article class="card project-card" id="{{ project.data.slug }}">
+        {% if project.data.status == "stable version" %}
+        <div class="card-ribbon"><span class="badge badge-neutral project-status">{{ project.data.status }}</span></div>
+        {% endif %}
+        {% if project.data.cardImage %}
+        <img class="card-photo" src="{{ project.data.cardImage | siteUrl }}" alt="{{ project.data.cardImageAlt }}" loading="lazy">
+        {% endif %}
+        <div class="card-body project-card-body{% if project.data.cardImage %} has-photo{% endif %}">
+          <div class="card-heading">
+            {% if not project.data.cardImage %}
+            <div class="card-logo{% if project.data.logoPlaceholder %} is-placeholder{% endif %}">
+              <img src="{{ project.data.logo | siteUrl }}" alt="{{ project.data.logoAlt }}" width="72" height="72" loading="lazy">
+            </div>
+            {% endif %}
+            <h3>{{ project.data.title }}</h3>
           </div>
-          <h2>{{ project.data.title }}</h2>
+          <p class="project-summary-text">{{ project.data.summary }}</p>
+          <div class="card-actions">
+          <a class="btn btn-neutral card-link{% if project.data.repositoryPrivate %} card-link-private{% endif %}" href="{{ project.data.repository }}" aria-label="More info about {{ project.data.title }} on GitHub{% if project.data.repositoryPrivate %}; access is limited to authorised GitHub users{% endif %}">
+            <span>More info</span>
+          </a>
+          {% if project.data.downloadRelease %}
+          <a class="btn btn-neutral card-link" href="{{ project.data.repository }}/releases/latest" aria-label="Download {{ project.data.title }} from its latest GitHub release">
+            <span>Download</span>
+          </a>
+          {% endif %}
+          {% if project.data.projectUrl %}
+          <a class="btn btn-neutral card-link" href="{{ project.data.projectUrl }}" aria-label="Access {{ project.data.title }}">
+            <span>Access</span>
+          </a>
+          {% endif %}
+          </div>
         </div>
-        <p>{{ project.data.summary }}</p>
-        <a class="card-link" href="{{ project.url | siteUrl }}" aria-label="Explore {{ project.data.title }}">
-          <span>View project</span><span aria-hidden="true">→</span>
-        </a>
       </article>
     {% endfor %}
   </div>

@@ -11,19 +11,21 @@ npm ci
 npm run dev
 ```
 
-`npm run build` generates the production site in `_site/` with the `/digiphes/` GitHub Pages project path applied to every internal URL.
+`npm run dev` generates the local preview in `_site-dev/`. `npm run build` generates the production site separately in `_site/` with the `/digiphes/` GitHub Pages project path applied to every internal URL.
 
 ## Project front matter
 
-Each file in `projects/` uses the same small schema:
+Each archived file in `archive/projects/` uses the same small schema:
 
 - `title`, `summary`, `order`, and `slug` describe and sort the project;
 - `projectType` classifies it as `collection`, `tool`, or `side project`, while `status` records its version stage as `alpha version`, `beta version`, or `stable version`;
-- `logo`, `logoAlt`, and `logoPlaceholder` control the card and detail-page image;
+- `logo`, `logoAlt`, and `logoPlaceholder` control the card logo; optional `cardImage` and `cardImageAlt` replace it with a full-width photograph;
 - `repository` and `repositoryPrivate` describe the GitHub destination;
-- the optional `licenseName` field adds a licence card only when the repository contains a verified licence file;
-- `tags: projects` adds the page to the generated home-page collection;
-- `layout` and `permalink` select the shared presentation and clean URL;
+- `downloadRelease: true` adds a Download link to the repository's latest GitHub release;
+- the optional `projectUrl` provides an Access link to the project itself;
+- the optional `licenseName` field records a licence only when the repository contains a verified licence file;
+- `tags: projects` adds the page to the generated home-page collection; omit it to retain a project in the archive without showing it on the site (as with EasyLog);
+- `permalink: false` keeps the detailed page unpublished; the original layout is retained with the archive;
 - `technical` contains the project-specific architecture paragraph shown after the accessible project sections.
 - `banner` may point to a project header image; when it is absent, the shared approved placeholder treatment is used.
 
@@ -33,5 +35,10 @@ Licence metadata is maintained manually from repository evidence. Omit `licenseN
 ## Implementation decisions
 
 - Node.js 22 and Eleventy 3.1.6 are pinned for the initial implementation.
-- Project pages use clean directory URLs.
+- DaisyUI uses its `lofi` theme; Tailwind CSS compiles the component stylesheet during each Eleventy build. Edit `styles/daisy.css` for the integration and `assets/css/site.css` for site-specific layout and styling; do not edit the generated stylesheet in `_site/`.
+- Project pages are archived and excluded from publication. Their front matter powers the overview and navigation.
 - Roboto is loaded from Google Fonts, as specified in the project brief, with Arial and Helvetica fallbacks.
+
+## Contact form
+
+Create a dedicated Formspree form configured to send notifications to `blebrun@iphes.cat`, then set its `https://formspree.io/f/...` URL as `formspreeEndpoint` in `_data/contact.json`. The contact page shows an email link until an endpoint is set. Verify delivery after configuration.

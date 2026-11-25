@@ -1,7 +1,16 @@
+import { execFileSync } from "node:child_process";
+
 export default function (eleventyConfig) {
   const pathPrefix = process.env.PATH_PREFIX || "/digiphes/";
+  const outputDir = pathPrefix === "/" ? "_site-dev" : "_site";
 
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.ignores.add("_site-dev/**");
+  eleventyConfig.ignores.add("styles/**");
+  eleventyConfig.addWatchTarget("styles/daisy.css");
+  eleventyConfig.on("eleventy.before", () => {
+    execFileSync("./node_modules/.bin/tailwindcss", ["-i", "styles/daisy.css", "-o", `${outputDir}/assets/css/daisy.css`, "--minify"], { stdio: "inherit" });
+  });
   eleventyConfig.ignores.add("AGENTS.md");
   eleventyConfig.ignores.add("README.md");
   eleventyConfig.ignores.add("technical-projects-website-brief.md");
@@ -22,7 +31,7 @@ export default function (eleventyConfig) {
     dir: {
       input: ".",
       includes: "_includes",
-      output: "_site",
+      output: outputDir,
     },
     htmlTemplateEngine: "njk",
     markdownTemplateEngine: "njk",

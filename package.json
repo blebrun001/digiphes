@@ -6,13 +6,16 @@
   "description": "Static catalogue of projects developed by the Coordinator of IPHES-CERCA Collections Digitisation.",
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\"",
-    "predev": "npm run clean",
+    "predev": "node -e \"require('node:fs').rmSync('_site-dev',{recursive:true,force:true})\"",
     "dev": "PATH_PREFIX=/ eleventy --serve",
     "prebuild": "npm run clean",
     "build": "PATH_PREFIX=/digiphes/ eleventy"
   },
   "devDependencies": {
-    "@11ty/eleventy": "3.1.6"
+    "@11ty/eleventy": "3.1.6",
+    "@tailwindcss/cli": "4.3.5",
+    "daisyui": "5.8.2",
+    "tailwindcss": "4.3.5"
   },
   "engines": {
     "node": ">=22"

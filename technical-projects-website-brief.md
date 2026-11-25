@@ -2,7 +2,7 @@
 
 ## Summary
 
-Create a public, English-language website presenting the technical projects developed as part of the role **“Coordinator of IPHES-CERCA Collections Digitisation.”** The website will provide a central, accessible overview of the work, explain how each project operates and where it is going, and link to its GitHub repository for authorised readers who want technical depth.
+Create a public, English-language website presenting the technical projects developed as part of the role **“Coordinator of IPHES-CERCA Collections Digitisation.”** The website will provide a central, accessible overview of the work, summarise each project and link to its GitHub repository for authorised readers who want technical depth.
 
 ## Objective
 
@@ -35,35 +35,21 @@ The home page will contain:
 
 - the job title: **“Coordinator of IPHES-CERCA Collections Digitisation”**;
 - a short introduction explaining that the site gathers the projects developed as part of this work;
-- a single overview of all 11 projects;
-- one card per project with its name, logo, one-sentence description, a compact project-type badge (`collection`, `tool`, or `side project`), and a compact version badge (`alpha version`, `beta version`, or `stable version`);
-- a link from each card to the corresponding project page.
+- a single overview of all 10 projects;
+- one card per project with its name, logo or collection photograph, one-sentence description, a compact project-type badge (`collection`, `tool`, or `side project`), and a compact version badge (`alpha version`, `beta version`, or `stable version`);
+- a link from each card to its GitHub repository, with private access indicated when applicable.
+- an Access link on the COR-IPHES Viewer card to its online viewer.
+- a Download link to the latest GitHub release on the COR-IPHES Offline, Dataverse Uploader, EasyPhotogrammetry, and Integrated Photogrammetry Assistant cards.
 
-### Project pages
+### Contact page
 
-Each project will have a dedicated page containing:
+Provide a contact form using Formspree, with messages sent to blebrun@iphes.cat. Do not display the coordinator’s email address on the contact page.
 
-1. Scientific context
-2. Problem
-3. Solution
-4. How it works
-5. Current state
-6. Next steps
-7. Technical section covering architecture and technologies
-8. License, shown only when the repository contains a verified licence file
+### Archived project pages
 
-The title area will use one project image as a full-width background banner. The GitHub repository will be linked through a compact badge beside the project introduction rather than through a separate repository section.
+The site publishes a single home page. The former detailed project pages are retained as unpublished source files in `archive/projects/`. The front matter of files tagged `projects` supplies the home-page cards and project navigation. EasyLog is retained in the archive without that tag and is excluded from the site. Project banners and detailed content are retained in the archive for reference.
 
-When applicable, the licence will appear as a conditional bento card after the technical material. It will show the full licence name without an additional action or link. Projects without a verified licence will not show an empty card, provisional copy, or an inferred licence.
-
-The accessible, non-technical explanation will come before the technical section.
-
-Each project must have at least:
-
-- one logo, using a placeholder when no logo is currently available;
-- one header banner image, using the approved banner placeholder when no suitable image is currently available.
-
-### Projects included at launch
+### Projects included
 
 1. [MetadataGenerator](https://github.com/blebrun001/MetadataGenerator)
 2. [botaniphes](https://github.com/blebrun001/botaniphes)
@@ -75,13 +61,11 @@ Each project must have at least:
 8. [palynoIPHES](https://github.com/blebrun001/palynoIPHES)
 9. [Dataverse Uploader](https://github.com/blebrun001/Dataverse-Uploader)
 10. [EasyPhotogrammetry](https://github.com/blebrun001/EasyPhotogrammetry)
-11. [EasyLog](https://github.com/blebrun001/EasyLog)
 
 ## Out of Scope
 
 The first version will not include:
 
-- a contact form;
 - a news or blog section;
 - a search engine;
 - direct application downloads;
@@ -105,22 +89,21 @@ The first version will not include:
 
 ## Decisions Already Made
 
-- Include all 11 projects in the initial release.
-- Use a two-level information structure: project overview cards and dedicated detail pages.
+- Include all 10 projects in the initial release.
+- Use a single-page project overview; retain former project pages as unpublished archive sources.
 - Write for scientific non-developers first, with technical material clearly separated later on each page.
 - Draft initial project content from the corresponding repositories.
 - Maintain content manually.
 - Create a visual identity distinct from the official IPHES-CERCA identity.
 - Use a restrained, minimalist visual direction inspired by the International Typographic Style / Swiss Style.
 - Use a light, black-and-white interface with Roboto loaded from Google Fonts.
+- Use a consistent, accessible interface based on DaisyUI and its `lofi` theme, with documented customisation where needed for the site's identity.
+- Client-side JavaScript is permitted for useful interactions and component-library behaviour; the website remains statically generated and deployed to GitHub Pages.
 - Use **“website”** as both the website name and browser title.
-- Order the 11 projects alphabetically from A to Z on the home page.
-- Retrieve project logos from their GitHub repositories and use a placeholder only when a logo is unavailable.
-- Use the approved placeholder treatment for all project header banners in the initial version.
-- Keep project-page title areas restrained: place the logo beside the title, avoid oversized promotional typography, omit project numbering and the word “Project,” and do not include an on-page table of contents.
-- Present architecture and technologies with the same visual treatment as the other project sections.
-- Present verified project licences as a conditional eighth bento card after the technical section.
-- Use the same discreet footer on the home page and project pages, limited to authorship and the role in which the projects were developed.
+- Order the 10 projects alphabetically from A to Z on the home page.
+- Use collection photographs on selected project cards and project logos on the other cards. Retrieve project logos from their GitHub repositories and use a placeholder only when a logo is unavailable.
+- Use a shared header with DIGIPHES, links to the home page and its introduction, a project menu generated from project metadata, and an English language menu. Contact links to a contact page with a Formspree form.
+- Use a shared footer with the institutional logos, licence, authorship, IPHES-CERCA contact details and legal notices used on cor.iphes.cat, plus the role and the María de Maeztu funding acknowledgement (CEX2024-001485-M).
 - Keep GitHub links visible for both public and private repositories.
 - Treat repository visibility and access permissions as unchanged from their current state at launch.
 
@@ -140,21 +123,16 @@ No open questions remain at the brief stage.
 
 The first version is successful when the project owner’s supervisor can, on both desktop and mobile:
 
-- identify all 11 projects from the home page;
-- quickly understand each project’s objective, operation, current state, and planned next steps;
-- move easily between the project overview and project detail pages;
-- distinguish accessible scientific explanations from technical information;
+- identify all 10 projects from the home page;
 - access each GitHub link, subject to the visitor’s existing repository permissions;
-- see at least one logo and one header banner image or approved visual placeholder for every project.
 
 ## Next Steps
 
-1. Inspect the README, source structure, documentation, logos, and screenshots of all 11 repositories.
+1. Inspect the README, source structure, documentation, logos, and screenshots of the 10 included repositories.
 2. Create a verified content inventory and identify missing visual assets.
 3. Draft the one-sentence summaries and structured detail-page content using only repository evidence.
 4. Define the information architecture, navigation, project order, and reusable page schema.
 5. Create the minimalist visual system: typography, colour palette, spacing, compact cards, header-banner treatment, and placeholders.
 6. Select a static implementation compatible with GitHub Pages.
-7. Build the responsive home page and reusable project-page layout.
 8. Review factual accuracy and project roadmaps with the project owner.
 9. Test usability, responsive behaviour, accessibility, and repository links before publication.
