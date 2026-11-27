@@ -19,5 +19,8 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
   }
 }

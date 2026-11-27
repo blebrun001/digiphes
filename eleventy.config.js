@@ -5,6 +5,11 @@ export default function (eleventyConfig) {
   const outputDir = pathPrefix === "/" ? "_site-dev" : "_site";
 
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy({ "node_modules/three/build/three.module.js": "assets/vendor/three/three.module.js" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/three/build/three.core.js": "assets/vendor/three/three.core.js" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/three/examples/jsm/loaders/GLTFLoader.js": "assets/vendor/loaders/GLTFLoader.js" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/three/examples/jsm/utils/BufferGeometryUtils.js": "assets/vendor/utils/BufferGeometryUtils.js" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/three/examples/jsm/objects/MarchingCubes.js": "assets/vendor/objects/MarchingCubes.js" });
   eleventyConfig.ignores.add("_site-dev/**");
   eleventyConfig.ignores.add("styles/**");
   eleventyConfig.addWatchTarget("styles/daisy.css");

@@ -12,7 +12,7 @@ Use a maintainable technical stack that supports a consistent, professional, acc
 
 ## Problem to Solve
 
-The project overview and navigation need a single source for project metadata. A small static build step is needed to keep those elements in one place without introducing unnecessary client-side technology.
+The project overview needs a single source for project metadata. A small static build step is needed to keep that information in one place without introducing unnecessary client-side technology.
 
 ## Target Users
 

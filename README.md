@@ -39,6 +39,12 @@ Licence metadata is maintained manually from repository evidence. Omit `licenseN
 - Project pages are archived and excluded from publication. Their front matter powers the overview and navigation.
 - Roboto is loaded from Google Fonts, as specified in the project brief, with Arial and Helvetica fallbacks.
 
+## Home-page 3D volumes
+
+The hero uses the four GLB files in `assets/models/` and precomputed signed-distance fields in `assets/models/volumes/`. Three.js reconstructs a blended surface during each transition; the original textured models are shown between transitions. The fields are source assets and do not need to be regenerated for a normal site build.
+
+If a GLB changes, regenerate the fields from the project root using an isolated Python environment with `numpy==2.5.5`, `scipy==1.18.1` and `trimesh==5.2.2`, then run `python scripts/generate-volumes.py` (or pass a model name, such as `python scripts/generate-volumes.py slide`, to regenerate just that field). Review the result in the browser before publishing.
+
 ## Contact form
 
 Create a dedicated Formspree form configured to send notifications to `blebrun@iphes.cat`, then set its `https://formspree.io/f/...` URL as `formspreeEndpoint` in `_data/contact.json`. The contact page shows an email link until an endpoint is set. Verify delivery after configuration.

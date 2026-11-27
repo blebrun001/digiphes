@@ -4,15 +4,22 @@ title: website
 description: An accessible overview of technical projects developed by the Coordinator of IPHES-CERCA Collections Digitisation.
 permalink: index.html
 ---
-<header class="home-hero shell" id="about">
-  <div class="home-hero-copy">
-    <h1>Welcome to the DIGIPHES hub</h1>
-    <p>Here you will find an overview of the ongoing projects developed for the digitization of the IPHES-CERCA collections.</p>
+<header class="home-hero" id="about">
+  <div class="shell home-hero-inner">
+    <div class="home-hero-copy">
+      <h1>Welcome to the DIGIPHES hub: an overview of the projects developed for the digitisation of IPHES-CERCA collections.</h1>
+    </div>
+    <div class="hero-object-area">
+      <div class="hero-object" aria-hidden="true" data-model-path="{{ '/assets/models/' | siteUrl }}"></div>
+    </div>
   </div>
 </header>
+<script type="importmap">{"imports":{"three":"{{ '/assets/vendor/three/three.module.js' | siteUrl }}"}}</script>
+<script type="module" src="{{ '/assets/js/hero-object.js' | siteUrl }}"></script>
 
 <section class="portfolio shell" aria-labelledby="projects-heading">
   <h2 id="projects-heading">Ongoing projects</h2>
+  <p>External links open in a new tab.</p>
   <div class="project-grid">
     {% for project in collections.projects | sortByOrder %}
       <article class="card project-card" id="{{ project.data.slug }}">
@@ -33,16 +40,16 @@ permalink: index.html
           </div>
           <p class="project-summary-text">{{ project.data.summary }}</p>
           <div class="card-actions">
-          <a class="btn btn-neutral card-link{% if project.data.repositoryPrivate %} card-link-private{% endif %}" href="{{ project.data.repository }}" aria-label="More info about {{ project.data.title }} on GitHub{% if project.data.repositoryPrivate %}; access is limited to authorised GitHub users{% endif %}">
+          <a class="btn btn-neutral card-link{% if project.data.repositoryPrivate %} card-link-private{% endif %}" href="{{ project.data.repository }}" target="_blank" rel="noopener noreferrer" aria-label="More info about {{ project.data.title }} on GitHub{% if project.data.repositoryPrivate %}; access is limited to authorised GitHub users{% endif %} (opens in a new tab)">
             <span>More info</span>
           </a>
           {% if project.data.downloadRelease %}
-          <a class="btn btn-neutral card-link" href="{{ project.data.repository }}/releases/latest" aria-label="Download {{ project.data.title }} from its latest GitHub release">
+          <a class="btn btn-neutral card-link" href="{{ project.data.repository }}/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download {{ project.data.title }} from its latest GitHub release (opens in a new tab)">
             <span>Download</span>
           </a>
           {% endif %}
           {% if project.data.projectUrl %}
-          <a class="btn btn-neutral card-link" href="{{ project.data.projectUrl }}" aria-label="Access {{ project.data.title }}">
+          <a class="btn btn-neutral card-link" href="{{ project.data.projectUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Access {{ project.data.title }} (opens in a new tab)">
             <span>Access</span>
           </a>
           {% endif %}

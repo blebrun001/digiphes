@@ -47,7 +47,7 @@ Provide a contact form using Formspree, with messages sent to blebrun@iphes.cat.
 
 ### Archived project pages
 
-The site publishes a single home page. The former detailed project pages are retained as unpublished source files in `archive/projects/`. The front matter of files tagged `projects` supplies the home-page cards and project navigation. EasyLog is retained in the archive without that tag and is excluded from the site. Project banners and detailed content are retained in the archive for reference.
+The site publishes a single home page. The former detailed project pages are retained as unpublished source files in `archive/projects/`. The front matter of files tagged `projects` supplies the home-page cards. EasyLog is retained in the archive without that tag and is excluded from the site. Project banners and detailed content are retained in the archive for reference.
 
 ### Projects included
 
@@ -102,8 +102,8 @@ The first version will not include:
 - Use **“website”** as both the website name and browser title.
 - Order the 10 projects alphabetically from A to Z on the home page.
 - Use collection photographs on selected project cards and project logos on the other cards. Retrieve project logos from their GitHub repositories and use a placeholder only when a logo is unavailable.
-- Use a shared header with DIGIPHES, links to the home page and its introduction, a project menu generated from project metadata, and an English language menu. Contact links to a contact page with a Formspree form.
-- Use a shared footer with the institutional logos, licence, authorship, IPHES-CERCA contact details and legal notices used on cor.iphes.cat, plus the role and the María de Maeztu funding acknowledgement (CEX2024-001485-M).
+- Use a shared header with DIGIPHES, links to the home page and its introduction, and an English language menu. Contact links to a contact page with a Formspree form.
+- Use a shared footer with the institutional logos, licence, authorship, IPHES-CERCA contact details and legal notices used on cor.iphes.cat, plus the María de Maeztu funding acknowledgement (CEX2024-001485-M).
 - Keep GitHub links visible for both public and private repositories.
 - Treat repository visibility and access permissions as unchanged from their current state at launch.
 

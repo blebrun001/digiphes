@@ -43,7 +43,7 @@ The site contains one home page covering these 10 projects. Former detail pages 
 
 Display projects alphabetically from A to Z on the home page. Generate the overview from project front matter; do not maintain a second hard-coded project list.
 
-Each home-page card must contain the project name, logo or collection photograph, one-sentence summary, and a link to its GitHub repository. Indicate when repository access is restricted. The project menu links to the corresponding cards on the home page.
+Each home-page card must contain the project name, logo or collection photograph, one-sentence summary, and a link to its GitHub repository. Indicate when repository access is restricted.
 
 The COR-IPHES Offline, Dataverse Uploader, EasyPhotogrammetry, and Integrated Photogrammetry Assistant cards also link to their latest GitHub release with a Download button.
 
@@ -137,7 +137,7 @@ The `projectType` field must be `collection`, `tool`, or `side project`. The `ba
 - Do not use colour alone to communicate meaning.
 - Include useful page titles and metadata through the shared base layout.
 - Avoid unnecessary ARIA when native HTML expresses the correct semantics.
-- Keep navigation consistent and make it easy to reach each project card. The shared header uses DIGIPHES, Home, a project menu generated from project metadata, About linking to the home introduction, a Contact link, and an English language menu.
+- Keep navigation consistent and make it easy to reach each project card. The shared header uses DIGIPHES, Home, About linking to the home introduction, a Contact link, and an English language menu.
 - The shared footer uses the institutional logos, licence, authorship, IPHES-CERCA contact details and legal notices from cor.iphes.cat, and acknowledges María de Maeztu funding (CEX2024-001485-M).
 
 ## Local development and verification
