@@ -1,10 +1,11 @@
+{% set t = translations[lang or "en"] %}
 <!doctype html>
-<html lang="en" data-theme="lofi">
+<html lang="{{ lang or 'en' }}" data-theme="lofi">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{ description or summary or 'Technical projects developed for IPHES-CERCA collections digitisation.' }}">
-    <title>{% if title and title != 'website' %}{{ title }} — {% endif %}website</title>
+    <meta name="description" content="{{ t.hero }}">
+    <title>{% if pageKey == 'about' %}{{ t.about }} — {% elif pageKey == 'contact' %}{{ t.contact }} — {% endif %}website</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,7 +14,7 @@
     <script src="{{ '/assets/js/navigation.js' | siteUrl }}" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{{ t.skip }}</a>
     {% include "partials/header.html" %}
     <main id="main-content">
       {{ content | safe }}

@@ -2,7 +2,7 @@
 
 ## Summary
 
-Create a public, English-language website presenting the technical projects developed as part of the role **“Coordinator of IPHES-CERCA Collections Digitisation.”** The website will provide a central, accessible overview of the work, summarise each project and link to its GitHub repository for authorised readers who want technical depth.
+Create a public website in Catalan, Spanish, English and French presenting the technical projects developed as part of the role **“Coordinator of IPHES-CERCA Collections Digitisation.”** The website will provide a central, accessible overview of the work, summarise each project and link to its GitHub repository for authorised readers who want technical depth.
 
 ## Objective
 
@@ -41,13 +41,17 @@ The home page will contain:
 - an Access link on the COR-IPHES Viewer card to its online viewer.
 - a Download link to the latest GitHub release on the COR-IPHES Offline, Dataverse Uploader, EasyPhotogrammetry, and Integrated Photogrammetry Assistant cards.
 
+### About page
+
+Provide an About page explaining the institutional context, the reasons for digitising collections, and the approach and constraints, drawing on the available IPHES-CERCA documentation. The shared About navigation link points to this page.
+
 ### Contact page
 
 Provide a contact form using Formspree, with messages sent to blebrun@iphes.cat. Do not display the coordinator’s email address on the contact page.
 
 ### Archived project pages
 
-The site publishes a single home page. The former detailed project pages are retained as unpublished source files in `archive/projects/`. The front matter of files tagged `projects` supplies the home-page cards. EasyLog is retained in the archive without that tag and is excluded from the site. Project banners and detailed content are retained in the archive for reference.
+The site publishes a single project overview on the home page. The former detailed project pages are retained as unpublished source files in `archive/projects/`. The front matter of files tagged `projects` supplies the home-page cards. EasyLog is retained in the archive without that tag and is excluded from the site. Project banners and detailed content are retained in the archive for reference.
 
 ### Projects included
 
@@ -72,13 +76,13 @@ The first version will not include:
 - visitor analytics;
 - automatic synchronisation with GitHub;
 - a content-management interface;
-- translations or languages other than English.
+
 
 ## Constraints
 
 - The site must be public and hosted on GitHub Pages.
 - The default GitHub Pages address will be used; no custom domain is planned.
-- The website content must be written in English.
+- Public content must be available in Catalan, Spanish, English and French.
 - It must work on desktop and mobile screens.
 - Project status and next-step information will be updated manually.
 - Detailed text must be based only on information found in repository READMEs and repository contents.
@@ -102,7 +106,7 @@ The first version will not include:
 - Use **“website”** as both the website name and browser title.
 - Order the 10 projects alphabetically from A to Z on the home page.
 - Use collection photographs on selected project cards and project logos on the other cards. Retrieve project logos from their GitHub repositories and use a placeholder only when a logo is unavailable.
-- Use a shared header with DIGIPHES, links to the home page and its introduction, and an English language menu. Contact links to a contact page with a Formspree form.
+- Use a shared header with DIGIPHES, links to the home and About pages, and a four-language menu. Contact links to a contact page with a Formspree form.
 - Use a shared footer with the institutional logos, licence, authorship, IPHES-CERCA contact details and legal notices used on cor.iphes.cat, plus the María de Maeztu funding acknowledgement (CEX2024-001485-M).
 - Keep GitHub links visible for both public and private repositories.
 - Treat repository visibility and access permissions as unchanged from their current state at launch.

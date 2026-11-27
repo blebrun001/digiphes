@@ -2,7 +2,7 @@
 
 ## Project purpose
 
-Build and maintain **website**, a public English-language catalogue of the technical projects developed by the **Coordinator of IPHES-CERCA Collections Digitisation**.
+Build and maintain **website**, a public Catalan-, Spanish-, English- and French-language catalogue of the technical projects developed by the **Coordinator of IPHES-CERCA Collections Digitisation**.
 
 The primary audience is the project owner's supervisor and other IPHES-CERCA colleagues. Write first for scientists who are not assumed to have a software-development background. The site is a presentation of the role's projects, not a personal portfolio, a product-download portal, or an official IPHES-CERCA website.
 
@@ -23,7 +23,7 @@ These briefs are the source of truth. Do not silently expand the scope or contra
 - Keep dependencies justified, explicit, maintained, and locked in `package-lock.json`. CSS build tooling and preprocessors are permitted when needed by the selected framework.
 - Handle the GitHub Pages repository subpath correctly in all generated URLs and asset paths. Do not assume deployment at `/`.
 - Do not hand-edit generated output. Change source files, layouts, includes, or assets and rebuild.
-- Keep all public-facing copy in English.
+- Keep public-facing copy available in Catalan, Spanish, English, and French.
 - Support desktop and mobile layouts and follow accessible web practices.
 
 ## Information architecture
@@ -59,7 +59,7 @@ The archived project HTML files retain their detailed content. Files tagged `pro
 - Keep scientific explanations concrete and understandable before introducing implementation terminology.
 - Separate verified current behaviour from planned next steps.
 - Preserve visible GitHub links for public and private repositories. Do not imply that every visitor can access a private repository.
-- Provide the contact page described in the briefs. Do not add blog/news, search, direct application downloads, analytics, multilingual content, or biography sections unless the briefs are explicitly revised.
+- Provide the contact page described in the briefs. Do not add blog/news, search, direct application downloads, analytics, or biography sections unless the briefs are explicitly revised.
 
 ## Expected source structure
 
@@ -137,7 +137,7 @@ The `projectType` field must be `collection`, `tool`, or `side project`. The `ba
 - Do not use colour alone to communicate meaning.
 - Include useful page titles and metadata through the shared base layout.
 - Avoid unnecessary ARIA when native HTML expresses the correct semantics.
-- Keep navigation consistent and make it easy to reach each project card. The shared header uses DIGIPHES, Home, About linking to the home introduction, a Contact link, and an English language menu.
+- Keep navigation consistent and make it easy to reach each project card. The shared header uses DIGIPHES, Home, About linking to the About page, a Contact link, and a four-language menu.
 - The shared footer uses the institutional logos, licence, authorship, IPHES-CERCA contact details and legal notices from cor.iphes.cat, and acknowledges María de Maeztu funding (CEX2024-001485-M).
 
 ## Local development and verification

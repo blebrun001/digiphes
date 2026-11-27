@@ -1,24 +1,28 @@
 ---
 layout: layouts/base.html
-title: Contact
-description: Contact the Coordinator of IPHES-CERCA Collections Digitisation.
-permalink: contact/index.html
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{% if lang != 'en' %}{{ lang }}/{% endif %}contact/index.html"
+pageKey: contact
 ---
+{% set t = translations[lang] %}
 <section class="contact-section shell" aria-labelledby="contact-title">
   <div class="contact-intro">
-    <h1 id="contact-title">Contact</h1>
-    <p>For questions about the projects, please use the form below.</p>
+    <h1 id="contact-title">{{ t.contact }}</h1>
+    <p>{{ t.contactIntro }}</p>
   </div>
   {% if contact.formspreeEndpoint %}
-  <form class="contact-form" action="{{ contact.formspreeEndpoint }}" method="post" data-contact-form>
-    <div class="form-field"><label for="contact-name">Name</label><input class="input input-bordered" id="contact-name" name="name" type="text" autocomplete="name" required></div>
-    <div class="form-field"><label for="contact-email">Email</label><input class="input input-bordered" id="contact-email" name="email" type="email" autocomplete="email" required></div>
-    <div class="form-field"><label for="contact-subject">Subject <span>(optional)</span></label><input class="input input-bordered" id="contact-subject" name="subject" type="text"></div>
-    <div class="form-field"><label for="contact-message">Message</label><textarea class="textarea textarea-bordered" id="contact-message" name="message" rows="8" required></textarea></div>
-    <div class="bot-trap" aria-hidden="true"><label for="contact-company">Leave this field empty</label><input id="contact-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+  <form class="contact-form" action="{{ contact.formspreeEndpoint }}" method="post" data-contact-form data-sending="{{ t.sending }}" data-sent="{{ t.sent }}" data-error="{{ t.error }}" data-send="{{ t.send }}">
+    <div class="form-field"><label for="contact-name">{{ t.nameLabel }}</label><input class="input input-bordered" id="contact-name" name="name" type="text" autocomplete="name" required></div>
+    <div class="form-field"><label for="contact-email">{{ t.email }}</label><input class="input input-bordered" id="contact-email" name="email" type="email" autocomplete="email" required></div>
+    <div class="form-field"><label for="contact-subject">{{ t.subject }} <span>({{ t.optional }})</span></label><input class="input input-bordered" id="contact-subject" name="subject" type="text"></div>
+    <div class="form-field"><label for="contact-message">{{ t.message }}</label><textarea class="textarea textarea-bordered" id="contact-message" name="message" rows="8" required></textarea></div>
+    <div class="bot-trap" aria-hidden="true"><label for="contact-company">{{ t.honeypot }}</label><input id="contact-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
     <input type="hidden" name="_subject" value="New DIGIPHES contact">
-    <p>Your details are sent through Formspree to respond to your message.</p>
-    <button class="btn btn-neutral" type="submit">Send message</button>
+    <p>{{ t.privacy }}</p>
+    <button class="btn btn-neutral" type="submit">{{ t.send }}</button>
     <p class="form-status" data-form-status role="status" aria-live="polite"></p>
   </form>
   <script src="{{ '/assets/js/contact.js' | siteUrl }}" defer></script>

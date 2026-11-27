@@ -1,14 +1,14 @@
 <header class="site-header">
-  <nav class="site-nav shell" aria-label="Main navigation">
-    <a class="site-brand" href="{{ '/' | siteUrl }}">DIGIPHES</a>
+  <nav class="site-nav shell" aria-label="{{ t.nav }}">
+    <a class="site-brand" href="{{ (('/' + lang + '/') if lang != 'en' else '/') | siteUrl }}">DIGIPHES</a>
     <ul class="site-nav-list">
-      <li><a href="{{ '/' | siteUrl }}">Home</a></li>
-      <li><a href="{{ '/' | siteUrl }}#about">About</a></li>
-      <li><a href="{{ '/contact/' | siteUrl }}">Contact</a></li>
+      <li><a href="{{ (('/' + lang + '/') if lang != 'en' else '/') | siteUrl }}">{{ t.home }}</a></li>
+      <li><a href="{{ (('/' + lang + '/about/') if lang != 'en' else '/about/') | siteUrl }}"{% if pageKey == 'about' %} aria-current="page"{% endif %}>{{ t.about }}</a></li>
+      <li><a href="{{ (('/' + lang + '/contact/') if lang != 'en' else '/contact/') | siteUrl }}">{{ t.contact }}</a></li>
       <li>
         <details class="nav-dropdown nav-language">
-          <summary aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"></path></svg></summary>
-          <ul class="nav-dropdown-menu"><li><span aria-current="true">English</span></li></ul>
+          <summary aria-label="{{ t.language }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"></path></svg></summary>
+          <ul class="nav-dropdown-menu">{% for code in languages %}<li><a href="{{ (('/' + code + '/') if code != 'en' else '/') | siteUrl }}{% if pageKey != 'home' %}{{ pageKey }}/{% endif %}" hreflang="{{ code }}" lang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>{{ translations[code].name }}</a></li>{% endfor %}</ul>
         </details>
       </li>
     </ul>

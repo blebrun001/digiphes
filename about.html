@@ -1,0 +1,63 @@
+---
+layout: layouts/base.html
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{% if lang != 'en' %}{{ lang }}/{% endif %}about/index.html"
+pageKey: about
+---
+{% set t = translations[lang] %}
+<div class="shell about-page">
+  <div class="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+    <header class="about-intro">
+      <h1>{{ t.aboutText[0] }}</h1>
+      <p>{{ t.aboutText[1] }}</p>
+      <p>{{ t.aboutText[2] }}</p>
+    </header>
+    <div class="about-photo self-start rounded-box lg:col-start-2 lg:row-span-2 lg:row-start-1">
+    <img
+      src="{{ '/assets/images/about-digitisation.webp' | siteUrl }}"
+      srcset="{{ '/assets/images/about-digitisation-768.webp' | siteUrl }} 768w, {{ '/assets/images/about-digitisation.webp' | siteUrl }} 1280w"
+      sizes="(min-width: 83rem) 38.5rem, (min-width: 64rem) calc(50vw - 3rem), (max-width: 46rem) calc(100vw - 2rem), calc(100vw - 3rem)"
+      width="1280"
+      height="906"
+      alt="{{ t.aboutText[3] }}"
+    >
+    </div>
+    <section class="about-how border-t border-base-300 pt-4 lg:col-start-1" aria-labelledby="how-digitise">
+      <h2 id="how-digitise">{{ t.aboutText[4] }}</h2>
+      <p>{{ t.aboutText[5] }}</p>
+      <p>{{ t.aboutText[6] }}</p>
+    </section>
+  </div>
+  <section class="about-why" aria-labelledby="why-digitise">
+    <h2 id="why-digitise">{{ t.aboutText[7] }}</h2>
+    <div class="grid gap-x-10 gap-y-6 lg:grid-cols-3">
+      <div class="border-t border-base-content">
+        <h3>{{ t.aboutText[8] }}</h3>
+        <ul class="list about-reasons" role="list">
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[9] }}</p></li>
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[10] }}</p></li>
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[11] }}</p></li>
+        </ul>
+      </div>
+      <div class="border-t border-base-content">
+        <h3>{{ t.aboutText[12] }}</h3>
+        <ul class="list about-reasons" role="list">
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[13] }}</p></li>
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[14] }}</p></li>
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[15] }}</p></li>
+        </ul>
+      </div>
+      <div class="border-t border-base-content">
+        <h3>{{ t.aboutText[16] }}</h3>
+        <ul class="list about-reasons" role="list">
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[17] }}</p></li>
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[18] }}</p></li>
+          <li class="list-row"><p class="list-col-grow">{{ t.aboutText[19] }}</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

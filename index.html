@@ -1,13 +1,17 @@
 ---
 layout: layouts/base.html
-title: website
-description: An accessible overview of technical projects developed by the Coordinator of IPHES-CERCA Collections Digitisation.
-permalink: index.html
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+permalink: "{% if lang != 'en' %}{{ lang }}/{% endif %}index.html"
+pageKey: home
 ---
+{% set t = translations[lang] %}
 <header class="home-hero" id="about">
   <div class="shell home-hero-inner">
     <div class="home-hero-copy">
-      <h1>Welcome to the DIGIPHES hub: an overview of the projects developed for the digitisation of IPHES-CERCA collections.</h1>
+      <h1>{{ t.hero }}</h1>
     </div>
     <div class="hero-object-area">
       <div class="hero-object" aria-hidden="true" data-model-path="{{ '/assets/models/' | siteUrl }}"></div>
@@ -18,39 +22,39 @@ permalink: index.html
 <script type="module" src="{{ '/assets/js/hero-object.js' | siteUrl }}"></script>
 
 <section class="portfolio shell" aria-labelledby="projects-heading">
-  <h2 id="projects-heading">Ongoing projects</h2>
-  <p>External links open in a new tab.</p>
+  <h2 id="projects-heading">{{ t.projects }}</h2>
+  <p>{{ t.external }}</p>
   <div class="project-grid">
     {% for project in collections.projects | sortByOrder %}
       <article class="card project-card" id="{{ project.data.slug }}">
         {% if project.data.status == "stable version" %}
-        <div class="card-ribbon"><span class="badge badge-neutral project-status">{{ project.data.status }}</span></div>
+        <div class="card-ribbon"><span class="badge badge-neutral project-status">{{ t.stable }}</span></div>
         {% endif %}
         {% if project.data.cardImage %}
-        <img class="card-photo" src="{{ project.data.cardImage | siteUrl }}" alt="{{ project.data.cardImageAlt }}" loading="lazy">
+        <img class="card-photo" src="{{ project.data.cardImage | siteUrl }}" alt="{% if project.data.slug == "archiphes" %}{{ t.photoAlts[0] }}{% else %}{{ t.photoAlts[1] }}{% endif %}" loading="lazy">
         {% endif %}
         <div class="card-body project-card-body{% if project.data.cardImage %} has-photo{% endif %}">
           <div class="card-heading">
             {% if not project.data.cardImage %}
             <div class="card-logo{% if project.data.logoPlaceholder %} is-placeholder{% endif %}">
-              <img src="{{ project.data.logo | siteUrl }}" alt="{{ project.data.logoAlt }}" width="72" height="72" loading="lazy">
+              <img src="{{ project.data.logo | siteUrl }}" alt="{{ project.data.title }}" width="72" height="72" loading="lazy">
             </div>
             {% endif %}
             <h3>{{ project.data.title }}</h3>
           </div>
-          <p class="project-summary-text">{{ project.data.summary }}</p>
+          <p class="project-summary-text">{{ t.summaries[project.data.slug] or project.data.summary }}</p>
           <div class="card-actions">
-          <a class="btn btn-neutral card-link{% if project.data.repositoryPrivate %} card-link-private{% endif %}" href="{{ project.data.repository }}" target="_blank" rel="noopener noreferrer" aria-label="More info about {{ project.data.title }} on GitHub{% if project.data.repositoryPrivate %}; access is limited to authorised GitHub users{% endif %} (opens in a new tab)">
-            <span>More info</span>
+          <a class="btn btn-neutral card-link{% if project.data.repositoryPrivate %} card-link-private{% endif %}" href="{{ project.data.repository }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.moreAria }} {{ project.data.title }} {{ t.github }}{% if project.data.repositoryPrivate %}; {{ t.private }}{% endif %} ({{ t.newTab }})">
+            <span>{{ t.more }}{% if project.data.repositoryPrivate %} · {{ t.restricted }}{% endif %}</span>
           </a>
           {% if project.data.downloadRelease %}
-          <a class="btn btn-neutral card-link" href="{{ project.data.repository }}/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download {{ project.data.title }} from its latest GitHub release (opens in a new tab)">
-            <span>Download</span>
+          <a class="btn btn-neutral card-link" href="{{ project.data.repository }}/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="{{ t.downloadAria }} {{ project.data.title }} {{ t.release }} ({{ t.newTab }})">
+            <span>{{ t.download }}</span>
           </a>
           {% endif %}
           {% if project.data.projectUrl %}
-          <a class="btn btn-neutral card-link" href="{{ project.data.projectUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Access {{ project.data.title }} (opens in a new tab)">
-            <span>Access</span>
+          <a class="btn btn-neutral card-link" href="{{ project.data.projectUrl }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.accessAria }} {{ project.data.title }} ({{ t.newTab }})">
+            <span>{{ t.access }}</span>
           </a>
           {% endif %}
           </div>

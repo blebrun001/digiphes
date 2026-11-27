@@ -29,7 +29,8 @@ The project overview needs a single source for project metadata. A small static 
 
 ## Scope
 
-- One source HTML file for the home page.
+- One source HTML template for the home page, generated in four languages.
+- One source HTML template each for the About and contact pages, generated in four languages using the shared layout.
 - One unpublished archived HTML file for each of the 11 former project pages; EasyLog is retained without the `projects` tag and excluded from the overview.
 - Shared site-level elements such as the document shell, navigation, header, and footer.
 - A small front matter block at the start of each project file for structured metadata.
@@ -44,13 +45,13 @@ The project overview needs a single source for project metadata. A small static 
 - React, Vue, Svelte, Astro, or another browser/component framework.
 - A CMS, database, application server, or authentication layer.
 - Automatic GitHub repository synchronisation.
-- Multilingual content.
+
 - Editing the generated output by hand.
 
 ## Constraints
 
 - The deployed website must consist only of static files compatible with GitHub Pages.
-- All public content will remain in English.
+- Public content is available in Catalan, Spanish, English and French.
 - Text must be easy to edit in individual HTML source files.
 - Images will be stored in project-specific asset directories.
 - Common presentation and structural code must not be unnecessarily duplicated.
@@ -95,6 +96,8 @@ layout: project.html
 ```
 
 The optional `cardImage` and `cardImageAlt` fields replace a card logo with a full-width photograph and its alternative text. The optional `banner` field identifies the project-page header image and is omitted while the shared approved placeholder is used. The optional `licenseName` field is included only when a repository licence file has been verified; it records the verified licence in the archived source. The exact fields will be defined once and used consistently across all projects. The home page will use metadata from files tagged `projects` to build the project overview, avoiding a second manually maintained project list.
+
+Translations of shared interface text, project summaries and About content live in `_data/translations.json`; English project summaries remain in project front matter. English URLs stay at the site root and other languages use `/ca/`, `/es/`, and `/fr/`. The language menu links to the corresponding page.
 
 The optional `downloadRelease` field adds a link to the latest GitHub release using the project's repository URL. It is enabled for COR-IPHES Offline, Dataverse Uploader, EasyPhotogrammetry, and Integrated Photogrammetry Assistant.
 
