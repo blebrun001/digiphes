@@ -47,8 +47,8 @@ pageKey: home
             <span>{{ t.more }}{% if project.data.repositoryPrivate %} · {{ t.restricted }}{% endif %}</span>
           </a>
           {% if project.data.downloadRelease %}
-          <a class="btn btn-neutral card-link" href="{{ project.data.repository }}/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="{{ t.downloadAria }} {{ project.data.title }} {{ t.release }} ({{ t.newTab }})">
-            <span>{{ t.download }}</span>
+          <a class="btn btn-neutral card-link{% if project.data.repositoryPrivate %} card-link-private{% endif %}" href="{{ project.data.repository }}/releases/{% if project.data.downloadRelease == true %}latest{% else %}tag/{{ project.data.downloadRelease | urlencode }}{% endif %}" target="_blank" rel="noopener noreferrer" aria-label="{{ t.downloadAria }} {{ project.data.title }} {{ t.release }}{% if project.data.repositoryPrivate %}; {{ t.private }}{% endif %} ({{ t.newTab }})">
+            <span>{{ t.download }}{% if project.data.repositoryPrivate %} · {{ t.restricted }}{% endif %}</span>
           </a>
           {% endif %}
           {% if project.data.projectUrl %}
