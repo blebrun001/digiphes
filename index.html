@@ -23,7 +23,6 @@ pageKey: home
 
 <section class="portfolio shell" aria-labelledby="projects-heading">
   <h2 id="projects-heading">{{ t.projects }}</h2>
-  <p>{{ t.external }}</p>
   <div class="project-grid">
     {% for project in collections.projects | sortByOrder %}
       <article class="card project-card" id="{{ project.data.slug }}">
